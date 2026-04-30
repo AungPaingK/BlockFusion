@@ -1,0 +1,118 @@
+/* ===== Features Section ===== */
+.mode-section {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+  animation: appear 3s linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+/* Left Section */
+.mode-left {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 4rem;
+  gap: 2rem;
+}
+
+.mode-btn {
+  all: unset;
+  background: transparent;
+  padding: 0.5rem 5rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 22px;
+}
+
+.mode-btn.active {
+  color: #00f5ff;
+}
+
+.mode-btn:hover {
+  color: #8dd4d9;
+}
+
+/* Right Section */
+.mode-right {
+  width: 80%;
+  position: relative;
+}
+
+.mode-heading {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  text-align: right;
+}
+
+.mode-title {
+  font-size: 3rem;
+  letter-spacing: 4px;
+}
+
+.mode-subtitle {
+  font-size: 18px;
+  letter-spacing: 4px;
+  opacity: 0.6;
+}
+
+/* Features */
+#features-wrapper {
+  margin-top: 100px;
+}
+
+.features {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.feature-item {
+  position: absolute;
+  font-size: 1.2rem;
+  text-align: center;
+  animation: float 6s ease-in-out infinite;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.feature-number {
+  display: block;
+  color: #00f0ff;
+  margin-bottom: 0.4rem;
+  font-size: 3rem;
+}
+
+/* Mode Fade Transition */
+.features.fade-out {
+  opacity: 0;
+}
+
+/* Glitch Effect */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before {
+  animation: glitchTop 0.25s ease-out;
+  color: #ff00c8;
+}
+
+.glitch::after {
+  animation: glitchBottom 0.25s ease-out;
+  color: #00f0ff;
+}

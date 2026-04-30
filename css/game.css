@@ -1,0 +1,503 @@
+/* =========================
+   BACKGROUND
+========================= */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: white;
+  min-height: 100vh;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+}
+
+/* =========================
+   SCORE BOARD
+========================= */
+
+.score-board {
+  display: flex;
+  gap: 60px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat span {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.4rem;
+  margin-top: 4px;
+}
+
+.stat .leaderboard-link {
+  color: goldenrod;   /* trophy color */
+  font-size: 1.4rem;  /* same size as other strong values */
+  text-decoration: none;
+}
+
+.stat .leaderboard-link:hover {
+  color: #d4af37;     /* brighter gold on hover */
+}
+
+
+/* ========================= GAME AREA ========================= */
+.game-area {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ========================= SIDE PANELS ========================= */
+.top-panels {
+  display: none;
+  /* hidden by default, shown on mobile */
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.panel-box h3 {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+/* ========================= GRID WRAPPER ========================= */
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================= GRID CONTAINER ========================= */
+.grid-container {
+  position: relative;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(20, 20, 35, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  transition: box-shadow 0.3s ease;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(20, 30px);
+  background: #141421;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #222;
+}
+
+/* =========================
+   HOLD / NEXT GRIDS
+========================= */
+
+#hold-grid,
+#next-grid,
+#hold-grid-desktop, 
+#next-grid-desktop {
+  display: grid;
+  grid-template-columns: repeat(4, 20px);
+  grid-template-rows: repeat(4, 20px);
+  background: #141421;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+#hold-grid div,
+#next-grid div,
+#hold-grid-desktop div, 
+#next-grid-desktop div {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #222;
+}
+
+/* =========================
+   GHOST PIECE
+========================= */
+
+.ghost {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+  background: transparent !important;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.controls button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.controls button:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   PAUSE OVERLAY
+========================= */
+
+#pause-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  z-index: 5;
+}
+
+.pause-text {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+/* =========================
+   FX LAYER
+========================= */
+
+#fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* =========================
+   LINE CLEAR
+========================= */
+
+.line-clear {
+  animation: flash 0.25s ease-in-out;
+}
+
+@keyframes flash {
+  0% {
+    background: white;
+  }
+
+  50% {
+    background: #ffd966;
+  }
+
+  100% {
+    background: inherit;
+  }
+}
+
+/* =========================
+   LEVEL UP GLOW
+========================= */
+
+.level-up-glow {
+  animation: glowPulse 0.5s ease-in-out;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 1;
+  transition: transform 1s ease-out, opacity 1s ease-out;
+}
+
+/* =========================
+   COMBO MESSAGE
+========================= */
+
+.combo-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 34px;
+  font-weight: 700;
+  color: #ffd966;
+  text-shadow: 0 0 10px rgba(255, 200, 0, 0.5);
+  animation: comboPop 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@keyframes comboPop {
+  0% {
+    transform: translate(-50%, -30%);
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  30% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+  100% {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* =========================
+   GAME OVER OVERLAY
+========================= */
+
+#gameover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  z-index: 15;
+  backdrop-filter: blur(6px);
+}
+
+.gameover-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px 50px;
+  border-radius: 16px;
+  text-align: center;
+  animation: gameoverPop 0.4s ease-out;
+}
+
+.gameover-box h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.final-score {
+  font-size: 18px;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+.gameover-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.gameover-buttons button {
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.gameover-buttons button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+@keyframes gameoverPop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+/* Desktop & Tablet: Hold + Board + Next side by side */
+@media (min-width: 768px) {
+  .game-area {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .left-panel,
+  .right-panel {
+    display: flex;
+  }
+
+  .top-panels {
+    display: none;
+  }
+}
+
+/* Mobile: Hold + Next above the Game Board */
+@media (max-width: 767px) {
+  .game-area {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  /* Hide desktop side panels */
+  .left-panel,
+  .right-panel {
+    display: none;
+  }
+
+  /* Show mobile top panels */
+  .top-panels {
+    display: flex;
+  }
+
+  /* Scale down main grid */
+  #grid {
+    grid-template-columns: repeat(10, 22px);
+    grid-template-rows: repeat(20, 22px);
+  }
+
+  .cell {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Scale down hold/next grids */
+  #hold-grid,
+  #next-grid {
+    grid-template-columns: repeat(4, 18px);
+    grid-template-rows: repeat(4, 18px);
+  }
+
+  #hold-grid div,
+  #next-grid div {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Controls optimized for mobile */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .controls button {
+    flex: 1 1 20%;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .score-board {
+    gap: 20px;
+    font-size: 0.8rem;
+  }
+
+  .stat strong {
+    font-size: 1.1rem;
+  }
+
+  #grid {
+    grid-template-columns: repeat(10, 18px);
+    grid-template-rows: repeat(20, 18px);
+  }
+
+  .cell {
+    width: 18px;
+    height: 18px;
+  }
+
+  .controls button {
+    font-size: 12px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Block Fusion</title>
+
+    <!-- Lottie -->
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/index.css" />
+</head>
+
+<body>
+
+    <section class="landing-container reveal">
+        <div class="landing-wrapper">
+
+            <div class="landing-content">
+                <h1 class="landing-title">Block Fusion</h1>
+
+                <p class="landing-subtitle">
+                    Experience the original arcade challenge or try the modern competitive
+                    system with advanced mechanics.
+                </p>
+
+                <div class="landing-buttons">
+                    <button onclick="location.href='classic.html?mode=classic'">Classic Mode</button>
+                    <button onclick="location.href='modern.html?mode=modern'">Modern Mode</button>
+                </div>
+            </div>
+
+            <div class="landing-animation">
+                <dotlottie-wc src="https://lottie.host/62df93c4-7f43-4a6f-bfaa-63555849c2c3/X9mUzLHe60.lottie" autoplay
+                    loop>
+                </dotlottie-wc>
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">↓ Scroll</div>
+    </section>
+
+    <section class="mode-section reveal">
+
+        <!-- Title at top -->
+        <div class="mode-heading">
+            <h1 id="mode-title" class="mode-title glitch" data-text="MODERN">MODERN</h1>
+            <span class="mode-subtitle">of Block Fusion</span>
+        </div>
+
+        <!-- Left + Right columns -->
+        <div class="mode-content">
+            <div class="mode-left">
+                <button class="mode-btn" data-mode="modern">Modern</button>
+                <button class="mode-btn" data-mode="classic">Classic</button>
+            </div>
+
+            <div class="mode-right">
+                <div id="features-wrapper">
+                    <div id="features-container" class="features"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="gameplay-info reveal">
+
+        <h1 class="page-title">General Gameplay Information</h1>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>CLEAR LINES</h3>
+                <p>
+                    Maneuver the falling Tetriminos to fit them together within the Matrix.
+                    To clear a line, fill every square within a single row.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>SCORE POINTS</h3>
+                <p>
+                    Earn points by clearing lines. Clear multiple lines at once to
+                    increase your scoring opportunities.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>GHOST PIECE</h3>
+                <p>
+                    The Ghost Piece appears directly below the falling Tetrimino and
+                    displays where it will land, helping you plan more effectively.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>NEXT QUEUE</h3>
+                <p>
+                    Preview the upcoming Tetrimino in the Next Queue to plan ahead
+                    and maximize scoring potential.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>HOLD QUEUE</h3>
+                <p>
+                    Store a falling Tetrimino in the Hold Queue for strategic use later.
+                </p>
+            </div>
+
+            <div class="info-card warning">
+                <h3>GAME OVER</h3>
+                <p>
+                    If the Tetriminos stack too high and reach the top of the Matrix,
+                    the game ends.
+                </p>
+            </div>
+        </div>
+        <div class="info-footer"> 
+            <a href="instructions.html" class="learn-more-link">Learn more</a> 
+            <a href="leaderboard.html" class="check-scores-link">Check Scores</a> 
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+        <p>© 2026 AdrianKhant — Tetris Web Project</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

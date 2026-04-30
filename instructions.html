@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/instructions.css">
+  <script src="https://kit.fontawesome.com/18a1cbb199.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- Floating Pieces Background -->
+  <div class="floating-pieces"></div>
+
+  <!-- Top Navigation -->
+  <nav class="top-bar">
+    <div class="top-left">
+      <h1 class="game-title">
+        <a href="index.html">Block Fusion</a>
+      </h1>
+    </div>
+    <div class="top-right">
+      <a href="classic.html?mode=classic" class="mode">Classic</a>
+      <a href="modern.html?mode=modern" class="mode">Modern</a>
+      <a href="instructions.html" class="mode active">Instructions</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="title-wrapper">
+      <h1 class="hero-title">Master the Game</h1>
+    </div>
+    <p class="hero-subtitle">Learn the mechanics, controls, and scoring system to become a Tetris pro!</p>
+  </section>
+
+  <!-- Instructions Cards -->
+  <section class="instructions-container">
+
+    <div class="instruction-card slide-in-left">
+      <h3><i class="fas fa-gamepad"></i> Classic Mode</h3>
+      <p>Traditional gameplay inspired by retro mechanics.</p>
+      <ul class="feature-list">
+        <li><i class="fas fa-check"></i> No Hold Piece</li>
+        <li><i class="fas fa-check"></i> No Ghost Piece</li>
+        <li><i class="fas fa-check"></i> No T-Spin Bonus</li>
+        <li><i class="fas fa-check"></i> Speed increases over time</li>
+      </ul>
+    </div>
+
+    <div class="instruction-card slide-in-right">
+      <h3><i class="fas fa-gamepad"></i> Modern Mode</h3>
+      <p>Advanced competitive mechanics for higher scores.</p>
+      <ul class="feature-list">
+        <li><i class="fas fa-check"></i> Hold Piece (C)</li>
+        <li><i class="fas fa-check"></i> Ghost Piece</li>
+        <li><i class="fas fa-check"></i> T-Spin Detection</li>
+        <li><i class="fas fa-check"></i> Hard & Soft Drop</li>
+      </ul>
+    </div>
+
+    <div class="instruction-card controls-card slide-in-left">
+      <h3><i class="fas fa-keyboard"></i> Controls</h3>
+      <ul class="feature-list">
+        <li><i class="fas fa-arrow-left"></i> Move Left</li>
+        <li><i class="fas fa-arrow-right"></i> Move Right</li>
+        <li><i class="fas fa-arrow-up"></i> Rotate</li>
+        <li><i class="fas fa-arrow-down"></i> Soft Drop</li>
+        <li><i class="fas fa-space-shuttle"></i> Hard Drop</li>
+        <li><i class="fas fa-hand-rock"></i> Hold (Modern Mode)</li>
+      </ul>
+    </div>
+
+    <div class="instruction-card slide-in-right">
+      <h3><i class="fas fa-coins"></i> Scoring System</h3>
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single Line</td>
+            <td>100</td>
+          </tr>
+          <tr>
+            <td>Double Line</td>
+            <td>300</td>
+          </tr>
+          <tr>
+            <td>Triple Line</td>
+            <td>500</td>
+          </tr>
+          <tr>
+            <td>Tetris (4 Lines)</td>
+            <td>800</td>
+          </tr>
+          <tr>
+            <td>T-Spin Single</td>
+            <td>800</td>
+          </tr>
+          <tr>
+            <td>T-Spin Double</td>
+            <td>1200</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="score-footer">
+        <a href="leaderboard.html" class="check-scores-link">Check Scores</a> 
+      </div>
+    </div>
+
+    <div class="instruction-card slide-in-left">
+      <h3><i class="fas fa-lightbulb"></i> Tips & Tricks</h3>
+      <ul class="feature-list">
+        <li>Plan ahead using Next Queue</li>
+        <li>Use Ghost Piece for precision placement</li>
+        <li>Save your Hold Piece strategically</li>
+        <li>Practice T-Spin setups for higher scores</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

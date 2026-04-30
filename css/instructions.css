@@ -1,0 +1,270 @@
+/* ===================== Floating Pieces Background ===================== */
+.floating-pieces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-piece {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  opacity: 0.3;
+  animation: drift linear infinite;
+}
+
+.bg-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+}
+
+@keyframes drift {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* ===================== Hero Section ===================== */
+.hero-section {
+  text-align: center;
+  padding: 100px 20px 60px;
+}
+
+/* Wrapper handles floating */
+.title-wrapper {
+  display: inline-block;
+  animation: floatWrapper 3s ease-in-out infinite 1.2s; /* starts after entrance */
+}
+
+/* Floating animation for wrapper */
+@keyframes floatWrapper {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Hero title only handles entrance + gradient */
+.hero-title {
+  font-size: 48px;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  display: inline-block;
+
+  animation: titleEnter 1.2s ease forwards;
+}
+
+/* Bounce entrance */
+@keyframes titleEnter {
+  0% { opacity: 0; transform: translateY(40px); }
+  50% { opacity: 1; transform: translateY(-20px); }
+  70% { transform: translateY(10px); }
+  85% { transform: translateY(-5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Glow effect */
+.hero-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(6px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.hero-subtitle {
+  color: #ccc;
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ===================== Instructions Cards ===================== */
+.instructions-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.instruction-card {
+  background: rgba(26, 26, 36, 0.85);
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid #252535;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  animation: slideUp 0.8s ease forwards;
+  transition: all 0.3s ease;
+}
+
+.instruction-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: #00f5ff;
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.25);
+}
+
+.instruction-card h3 {
+  font-size: 22px;
+  color: #00e6ff;
+  margin-bottom: 15px;
+}
+
+.instruction-card p {
+  margin-top: 15px; /* adds space between title/paragraph and feature list */
+  margin-bottom: 20px; /* optional for breathing room */
+  color: #ccc;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Feature List Styling */
+.feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px; /* space between items */
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* space between icon and text */
+  font-size: 16px;
+  color: #ccc;
+  background: rgba(0, 245, 255, 0.05); /* subtle highlight */
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.feature-list li i {
+  color: #00f5ff; /* icon color */
+  font-size: 18px;
+}
+
+.feature-list li:hover {
+  background: rgba(0, 245, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.controls-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.controls-card h3 {
+  margin-bottom: 40px;
+}
+
+.controls-card .feature-list {
+  justify-content: center;
+  gap: 40px 40px;
+}
+
+.controls-card .feature-list li {
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+/* Score Table */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.score-table th,
+.score-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+}
+
+.score-table th {
+  color: #00e6ff;
+}
+
+.score-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.score-footer {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.check-scores-link {
+  display: inline-block;
+  font-size: 16px;
+  color: #99a1a2;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.check-scores-link:hover {
+  color: #ffffff;
+}
+
+
+/* ===================== Slide-in Animations ===================== */
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.95);
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(50px) scale(0.95);
+  animation: slideInRight 0.8s ease forwards;
+}
+
+@keyframes slideInLeft {
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slideInRight {
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Delay each card for staggered animation */
+.instructions-container .instruction-card:nth-child(1) { animation-delay: 0.2s; }
+.instructions-container .instruction-card:nth-child(2) { animation-delay: 0.4s; }
+.instructions-container .instruction-card:nth-child(3) { animation-delay: 0.6s; }
+.instructions-container .instruction-card:nth-child(4) { animation-delay: 0.8s; }
+.instructions-container .instruction-card:nth-child(5) { animation-delay: 1s; }
+
+/* ===================== Responsive ===================== */
+@media (min-width: 768px) {
+  .instructions-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .instructions-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

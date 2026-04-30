@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Mode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <script src="https://kit.fontawesome.com/18a1cbb199.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- TOP NAV BAR -->
+  <div class="top-bar">
+
+    <div class="top-left">
+      <h1 class="game-title">
+        <a href="index.html">Block Fusion</a>
+      </h1>
+    </div>
+
+    <div class="top-right">
+      <a href="classic.html?mode=classic" class="mode">Classic</a>
+      <a href="modern.html?mode=modern" class="mode active">Modern</a>
+      <a href="instructions.html" class="mode">Instructions</a>
+    </div>
+
+  </div>
+
+  <div class="floating-bg"></div>
+
+  <div class="container">
+
+    <!-- SCORE HEADER -->
+    <header class="score-board">
+      <div class="stat">
+        <span>Score</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Level</span>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat">
+        <span>High</span>
+        <strong id="high">0</strong>
+      </div>
+
+      <div class="stat"> 
+        <span>Leaderboard</span> 
+        <strong> 
+          <a href="leaderboard.html" class="leaderboard-link"> 
+            <i class="fa-solid fa-trophy"></i> 
+          </a> 
+        </strong> 
+      </div>
+    </header>
+
+    <!-- GAME AREA -->
+    <main class="game-area">
+
+      <!--  MOBILE TOP PANELS (Hold + Next side-by-side) -->
+      <div class="top-panels">
+        <div class="panel-box">
+          <h3>Hold</h3>
+          <div id="hold-grid"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Next</h3>
+          <div id="next-grid"></div>
+        </div>
+      </div>
+
+      <!--  DESKTOP LEFT PANEL -->
+      <aside class="side-panel left-panel">
+        <div class="panel-box">
+          <h3>Hold</h3>
+          <div id="hold-grid-desktop"></div>
+        </div>
+      </aside>
+
+      <!--  CENTER BOARD -->
+      <section class="grid-wrapper">
+
+        <div class="grid-container level-container">
+
+          <div id="grid"></div>
+
+          <!-- FX LAYER -->
+          <div id="fx-layer"></div>
+
+          <!-- PAUSE OVERLAY -->
+          <div id="pause-overlay">
+            <div class="pause-text">PAUSED</div>
+          </div>
+
+        </div>
+
+        <!-- MOBILE CONTROLS -->
+        <div class="controls">
+          <button id="leftBtn"><i class="fa-solid fa-left-long"></i></button>
+          <button id="rotateBtn"><i class="fa-solid fa-rotate-right"></i></button>
+          <button id="rightBtn"><i class="fa-solid fa-right-long"></i></button>
+          <button id="downBtn"><i class="fa-solid fa-down-long"></i></button>
+          <button id="pauseBtn"><i class="fa-solid fa-pause"></i></button>
+
+          <button id="soundBtn" aria-label="Toggle sound">
+    <i class="fa-solid fa-volume-high"></i>
+  </button>
+        </div>
+
+      </section>
+
+      <!--  DESKTOP RIGHT PANEL -->
+      <aside class="side-panel right-panel">
+        <div class="panel-box">
+          <h3>Next</h3>
+          <div id="next-grid-desktop"></div>
+        </div>
+      </aside>
+
+      <!-- GAME OVER OVERLAY -->
+      <div id="gameover-overlay">
+        <div class="gameover-box">
+          <h2>Game Over</h2>
+          <p class="final-score">Score: <span id="finalScore">0</span></p>
+
+          <div class="gameover-buttons">
+            <button id="restartBtn">Restart</button>
+            <button onclick="window.location.href='index.html'">Home</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

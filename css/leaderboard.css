@@ -1,0 +1,131 @@
+/* ===== Section Style ===== */
+.leaderboard-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ===== Leaderboard  ===== */
+.leaderboard-title {
+  font-size: 3rem;          /* responsive */
+  font-weight: 800;
+  background: linear-gradient(90deg, #00e6ff, #ff00c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 50px;
+  opacity: 0;
+  position: relative;
+  display: inline-block;
+
+  /* subtle shadow for depth */
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+
+  /* fade-in animation */
+  animation: leaderboardFadeIn 1s ease forwards;
+}
+
+/* fade-in keyframes */
+@keyframes leaderboardFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Tabs ===== */
+.leaderboard-tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #1a1a24;
+  border: 1px solid #252535;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: #00f5ff;
+  color: #0f0f14;
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+}
+
+/* ===== Table ===== */
+.leaderboard-container {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(26, 26, 36, 0.9);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.15);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.leaderboard-container.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: left;
+}
+
+th {
+  color: #00e6ff;
+}
+
+tr:first-child td {
+  font-weight: 700;
+  color: #00f5ff;
+}
+
+/* ===== Floating Background Pieces ===== */
+.floating-pieces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== Animations ===== */
+@keyframes titleEnter {
+  0% { opacity: 0; transform: translateY(40px); }
+  50% { opacity: 1; transform: translateY(-20px); }
+  70% { transform: translateY(10px); }
+  85% { transform: translateY(-5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

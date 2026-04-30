@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/leaderboard.css">
+    <script src="https://kit.fontawesome.com/18a1cbb199.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- TOP NAV BAR -->
+  <div class="top-bar">
+
+    <!-- LEFT: TITLE -->
+    <div class="top-left">
+      <h1 class="game-title">
+        <a href="index.html">Block Fusion</a>
+      </h1>
+    </div>
+
+    <!-- RIGHT: MODE + INSTRUCTIONS -->
+    <div class="top-right">
+      <a href="classic.html?mode=classic" class="mode">Classic</a>
+      <a href="modern.html?mode=modern" class="mode">Modern</a>
+      <a href="instructions.html" class="mode">Instructions</a>
+    </div>
+
+  </div>
+    
+    <section class="leaderboard-section">
+
+        <h1 class="leaderboard-title">Leaderboard</h1>
+
+        <!-- Mode Tabs -->
+        <div class="leaderboard-tabs">
+            <button class="tab-btn active" data-mode="classic">Classic</button>
+            <button class="tab-btn" data-mode="modern">Modern</button>
+        </div>
+
+        <!-- Leaderboard Table -->
+        <div class="leaderboard-container">
+            <table id="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Scores will be dynamically populated with JS -->
+                </tbody>
+            </table>
+        </div>
+        
+
+        <!-- Floating Background Pieces -->
+        <div class="floating-pieces"></div>
+
+    </section>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/core/leaderboard.js"></script>
+</body>
+
+</html>
